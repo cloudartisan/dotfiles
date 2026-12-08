@@ -45,9 +45,10 @@ fi
 # The merge can only set keys, so a key this repository used to manage would
 # outlive its removal from claude.json. The first line deletes those. Blank
 # attribution.commit and attribution.pr hid Claude Code's default co-author
-# trailer and PR footer; deleting them brings the defaults back.
+# trailer and PR footer; deleting them brings the defaults back. Personal
+# machines only: work machines keep them blank, set by the work overlay.
 merged=$(printf '%s' "$current" | jq --indent 2 --argjson m "$managed" '
-  del(.attribution.commit, .attribution.pr)
+  {{ if .personal }}del(.attribution.commit, .attribution.pr){{ else }}.{{ end }}
   | (.permissions.allow // []) as $local
   | . * ($m | del(.permissions.allow))
   | .permissions.allow = ($local + $m.permissions.allow | unique)

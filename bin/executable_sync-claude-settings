@@ -49,7 +49,7 @@ filtered=$(jq --arg me "$(id -un)" '
           defaultMode: .permissions.defaultMode,
           allow: [.permissions.allow[] | select(portable)] | unique
         },
-        attribution: .attribution,
+        attribution: (.attribution | del(.commit, .pr)?),
         alwaysThinkingEnabled: .alwaysThinkingEnabled,
         effortLevel: .effortLevel,
         tui: .tui,
