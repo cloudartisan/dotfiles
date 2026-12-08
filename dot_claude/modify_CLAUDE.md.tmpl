@@ -1,2 +1,21 @@
-{{- /* Voice rules live in the Plain output style instead. */ -}}
+#!/bin/sh
+# chezmoi modify_ script for ~/.claude/CLAUDE.md.
+#
+# chezmoi passes the current file on stdin and replaces it with whatever this
+# script writes to stdout. We emit the shared agent instructions, then re-append
+# verbatim any block that devbar manages in the file (<!-- devbar:NAME:start -->
+# through <!-- devbar:NAME:end -->), so an apply does not wipe it and devbar does
+# not have to re-add it. Without devbar there is no block and the output is just
+# the instructions.
+
+# Voice rules live in the Plain output style instead. Quoted heredoc delimiter,
+# so the shell leaves backticks and $ in the instructions alone.
+cat <<'CHEZMOI_CLAUDE_MD_EOF'
 {{ template "agents.md" (dict "voice" false "codex" false) -}}
+CHEZMOI_CLAUDE_MD_EOF
+
+awk '
+  /^<!-- devbar:[^ ]+:start -->$/ { keep = 1; print "" }
+  keep { print }
+  /^<!-- devbar:[^ ]+:end -->$/ { keep = 0 }
+'
