@@ -15,6 +15,10 @@
 # Allow entries are filtered again on the way out, so a credential pasted into
 # a command, or a path under another machine's username, cannot reach git even
 # if it is sitting in the local file.
+#
+# additionalDirectories are published with this machine's home written as ~,
+# and any other absolute path is held back, since it names this machine's
+# layout. The modify_ script expands ~ again on apply.
 
 set -e
 
@@ -36,7 +40,7 @@ target="${source_dir}/.chezmoidata/claude.json"
 
 # An allow entry is portable unless it carries a credential or names a home
 # directory that is not this machine's.
-filtered=$(jq --arg me "$(id -un)" '
+filtered=$(jq --arg me "$(id -un)" --arg home "$HOME" '
   def portable:
     (test("eyJ[A-Za-z0-9_-]{10,}") | not)                 # a JWT
     and (test("apikey|Bearer |[?&]token=";"i") | not)     # a header or query token
@@ -47,6 +51,13 @@ filtered=$(jq --arg me "$(id -un)" '
         env: .env,
         permissions: {
           defaultMode: .permissions.defaultMode,
+          additionalDirectories: [
+            .permissions.additionalDirectories // [] | .[]
+            | if . == $home then "~"
+              elif startswith($home + "/") then "~" + .[($home | length):]
+              else . end
+            | select(test("^~(/|$)"))
+          ] | unique,
           allow: [.permissions.allow[] | select(portable)] | unique
         },
         attribution: (.attribution | del(.commit, .pr)?),

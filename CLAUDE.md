@@ -64,8 +64,10 @@ project in hand: cloud project refs, CI secret names, which files hold
 credentials, which tables hold personal data. No secret values, but not for a
 public repo. The modify_ script names only the keys that are safe to publish,
 so the rest never reaches git even as the tool keeps rewriting the file.
-`permissions.allow` merges as a union, so an entry approved on one machine is
-never deleted by an apply on another; that also means pruning is manual.
+`permissions.allow` and `permissions.additionalDirectories` merge as unions,
+so an entry added on one machine is never deleted by an apply on another; that
+also means pruning is manual. Directories are stored as `~/...` and expanded
+to `$HOME` on apply, so no username reaches the public repository.
 
 A personal GitHub account cannot default scanning on for new repositories, so
 `bin/sweep-secret-scanning` re-enables it weekly via a launch agent. Both the

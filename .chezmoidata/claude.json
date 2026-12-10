@@ -7,6 +7,11 @@
       },
       "permissions": {
         "defaultMode": "auto",
+        "additionalDirectories": [
+          "~/Desktop",
+          "~/Documents",
+          "~/Downloads"
+        ],
         "allow": [
           "Bash(awk:*)",
           "Bash(brew bundle check:*)",
