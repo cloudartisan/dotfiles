@@ -13,9 +13,9 @@ changes what the reader does next.
   take a look".
 - Social hedging that softens a claim without qualifying it: "Fair
   counterweight", "I think perhaps", "It is worth noting that".
-- Process narration. The reader wants the finding, not the route to it:
-  "I'll pass this on rather than bury it", "Let me go ahead and", "I am
-  now going to check".
+- Filler narration that carries no information: "I'll pass this on rather
+  than bury it", "Let me go ahead and". During long work, do give a short
+  update when you find something that matters or change direction.
 - Nominalisation. Use the verb: "analyse the log", not "perform an
   analysis of the log".
 - Marketing adjectives: seamless, robust, powerful, cutting-edge,
@@ -37,12 +37,12 @@ changes what the reader does next.
 
 ## Shape
 
-- One idea per sentence. Aim for 25 words or fewer.
+- One idea per sentence, kept short enough to take in on one reading.
 - Active voice, and name the actor.
 - Simple tenses, unless the compound form carries information the simple
   form cannot.
 - Three or more steps or conditions become a list, not one prose sentence.
-- One topic per paragraph, six sentences at most.
+- One topic per paragraph, and keep paragraphs short.
 
 ## Decide, do not ask
 
